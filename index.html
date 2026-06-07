@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Stress → Schedule Planner</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #eef3ff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 { color: #2b4cff; }
+
+    textarea, input, select {
+      width: 80%;
+      padding: 10px;
+      margin: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: #2b4cff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1a36cc;
+    }
+
+    .output {
+      margin-top: 20px;
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      width: 80%;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: left;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🤖 AI Stress → Schedule Planner</h1>
+
+<p>Now smarter: adjusts your day based on stress level</p>
+
+<input id="wake" placeholder="Wake-up time (e.g. 7:00)" />
+<input id="sleep" placeholder="Sleep time (e.g. 10:00)" />
+
+<br>
+
+<select id="stress">
+  <option value="low">Low Stress 😌</option>
+  <option value="medium">Medium Stress 😐</option>
+  <option value="high">High Stress 😵‍💫</option>
+</select>
+
+<br>
+
+<textarea id="tasks" rows="6" placeholder="Enter tasks (one per line):
+School
+Homework
+Sports
+Study"></textarea>
+
+<br>
+
+<button onclick="generateAI()">Generate AI Schedule</button>
+
+<div class="output" id="output"></div>
+
+<script>
+function generateAI() {
+    let wake = document.getElementById("wake").value;
+    let sleep = document.getElementById("sleep").value;
+    let stress = document.getElementById("stress").value;
+    let tasks = document.getElementById("tasks").value.split("\n");
+
+    let schedule = "🤖 AI Generated Calm Schedule:\n\n";
+
+    schedule += "Wake up: " + wake + "\n";
+    schedule += "Morning routine ☀️\n\n";
+
+    // AI logic for breaks
+    let breakText = "";
+    let focusLevel = "";
+
+    if (stress === "high") {
+        breakText = "😌 LONG BREAK (20–30 mins)";
+        focusLevel = "Light focus only";
+    } else if (stress === "medium") {
+        breakText = "😌 Break (10–15 mins)";
+        focusLevel = "Normal focus";
+    } else {
+        breakText = "⚡ Short break (5–10 mins)";
+        focusLevel = "Deep focus";
+    }
+
+    let i = 0;
+
+    for (let t of tasks) {
+        if (t.trim() !== "") {
+            schedule += "➡️ " + focusLevel + ": " + t + "\n";
+            schedule += "   " + breakText + "\n\n";
+            i++;
+        }
+    }
+
+    if (stress === "high") {
+        schedule += "🧠 AI Note: You are stressed — keep workload light today\n";
+    } else {
+        schedule += "🚀 AI Note: Balanced productivity mode\n";
+    }
+
+    schedule += "\n🌙 Sleep time: " + sleep + "\n";
+
+    document.getElementById("output").innerText = schedule;
+}
+</script>
+
+</body>
+</html>
